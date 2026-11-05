@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web-Dashboard</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Leaflet CSS (Karte) -->
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+  <!-- Eigenes CSS: nach den Libraries laden -->
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">Web-Dashboard</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Menü umschalten">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#cat">Katze</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bitcoin">Bitcoin</a></li>
+          <li class="nav-item"><a class="nav-link" href="#weather">Wetter</a></li>
+          <li class="nav-item"><a class="nav-link" href="#charging">Strom</a></li>
+          <li class="nav-item"><a class="nav-link" href="#map">Karte</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container py-5">
+    <h1 class="display-5 fw-bold mb-2">Dein Tag auf einen Blick</h1>
+    <p class="lead text-body-secondary mb-0">Klicke bei jeder Karte auf den Button, um die Daten zu laden.</p>
+  </header>
+
+  <main class="container pb-5">
+    <div class="row g-4">
+
+      <!-- a) Katzenbild -->
+      <section class="col-12 col-md-6 col-xl-4" id="cat">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Zufälliges Katzenbild</h2>
+          <div id="cat-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch kein Bild geladen.</span>
+          </div>
+          <button id="cat-btn" type="button" class="btn btn-primary">Katzenbild laden</button>
+        </div></div>
+      </section>
+
+      <!-- b) Bitcoin -->
+      <section class="col-12 col-md-6 col-xl-4" id="bitcoin">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Bitcoin-Preis</h2>
+          <div id="bitcoin-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch kein Preis geladen.</span>
+          </div>
+          <button id="bitcoin-btn" type="button" class="btn btn-primary">Preis abfragen</button>
+        </div></div>
+      </section>
+
+      <!-- c) Wetter (Tageswerte + Highcharts-Diagramm) -->
+      <section class="col-12 col-md-6 col-xl-4" id="weather">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Aktuelles Wetter in Zürich</h2>
+          <div id="weather-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch keine Wetterdaten geladen.</span>
+          </div>
+          <button id="weather-btn" type="button" class="btn btn-primary">Wetter laden</button>
+        </div></div>
+      </section>
+
+      <!-- d) Ladestationen -->
+      <section class="col-12 col-lg-6" id="charging">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Die 5 nächsten Ladestationen (Winterthur)</h2>
+          <div id="charging-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch keine Ladestationen geladen.</span>
+          </div>
+          <button id="charging-btn" type="button" class="btn btn-primary">Ladestationen laden</button>
+        </div></div>
+      </section>
+
+      <!-- e) Karte -->
+      <section class="col-12 col-lg-6" id="map">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Kartenausschnitt (Zürich)</h2>
+          <div id="map-output" class="output-box output-box-map flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch keine Karte geladen.</span>
+          </div>
+          <button id="map-btn" type="button" class="btn btn-primary">Karte anzeigen</button>
+        </div></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="app-footer py-4">
+    <div class="container small text-body-secondary">
+      Berufsschul-Projekt · Daten: thecatapi.com, CoinGecko, Open-Meteo, BFE/swisstopo (geo.admin.ch)
+    </div>
+  </footer>
+
+  <!-- Reihenfolge wichtig: Libraries zuerst, app.js zuletzt -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
