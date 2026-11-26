@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bewerbung für ein Praktikum</title>
+
+  <!-- Schriften -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Eigenes CSS: gemeinsame Styles, danach die Formular-Styles -->
+  <link href="styles.css" rel="stylesheet">
+  <link href="bewerbung.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg app-navbar fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">Web-Dashboard</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Menü umschalten">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="bewerbung.html">Bewerbung</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-xl apply">
+    <div class="row g-4">
+
+      <!-- Einleitung und Fortschritt -->
+      <div class="col-lg-4">
+        <aside class="apply-aside">
+          <h1>Bewirb dich für ein Praktikum</h1>
+          <p>Fülle das Formular aus. Alle Angaben sind Pflicht, ausser dem Portfolio.</p>
+          <div class="progress" role="progressbar" aria-label="Ausgefüllte Pflichtfelder"
+               aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar"></div>
+          </div>
+          <p id="progress-text" class="small mt-2">0 von 13 Pflichtfeldern ausgefüllt</p>
+          <ul class="steps">
+            <li><a href="#person" data-section="person"><span class="step-mark" aria-hidden="true"></span>Persönliche Angaben<span class="visually-hidden step-state"></span></a></li>
+            <li><a href="#adresse" data-section="adresse"><span class="step-mark" aria-hidden="true"></span>Adresse<span class="visually-hidden step-state"></span></a></li>
+            <li><a href="#kontakt" data-section="kontakt"><span class="step-mark" aria-hidden="true"></span>Kontakt<span class="visually-hidden step-state"></span></a></li>
+            <li><a href="#unterlagen" data-section="unterlagen"><span class="step-mark" aria-hidden="true"></span>Deine Unterlagen<span class="visually-hidden step-state"></span></a></li>
+            <li><a href="#datenschutz" data-section="datenschutz"><span class="step-mark" aria-hidden="true"></span>Datenschutz<span class="visually-hidden step-state"></span></a></li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Formular -->
+      <div class="col-lg-8">
+        <!-- Endpoint folgt: dann action="https://..." ergänzen -->
+        <form id="bewerbung" class="apply-form" method="post" enctype="multipart/form-data">
+            <fieldset class="form-section" id="person">
+              <legend>Persönliche Angaben</legend>
+              <div class="row g-3">
+              <div class="col-12">
+                <fieldset class="choice">
+                  <legend class="choice-label">Geschlecht</legend>
+                  <div class="choice-options">
+                  <input type="radio" class="btn-check" name="geschlecht" id="geschlecht-weiblich" value="weiblich" required>
+                  <label class="btn btn-choice" for="geschlecht-weiblich">Weiblich</label>
+                  <input type="radio" class="btn-check" name="geschlecht" id="geschlecht-maennlich" value="maennlich" required>
+                  <label class="btn btn-choice" for="geschlecht-maennlich">Männlich</label>
+                  <input type="radio" class="btn-check" name="geschlecht" id="geschlecht-divers" value="divers" required>
+                  <label class="btn btn-choice" for="geschlecht-divers">Divers</label>
+                  <input type="radio" class="btn-check" name="geschlecht" id="geschlecht-keine-angabe" value="keine-angabe" required>
+                  <label class="btn btn-choice" for="geschlecht-keine-angabe">Keine Angabe</label>
+                  </div>
+                  <div class="invalid-feedback">Bitte wähle eine Option aus.</div>
+                </fieldset>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="name" name="name" placeholder=" "
+                         required maxlength="50" autocomplete="family-name"
+                         pattern="(?=.*\p{L})[\p{L}\p{M} .'’\-]{2,50}">
+                  <label for="name">Name</label>
+                  <div class="invalid-feedback">Bitte gib deinen Nachnamen ein (mindestens 2 Zeichen, keine Zahlen).</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="vorname" name="vorname" placeholder=" "
+                         required maxlength="50" autocomplete="given-name"
+                         pattern="(?=.*\p{L})[\p{L}\p{M} .'’\-]{2,50}">
+                  <label for="vorname">Vorname</label>
+                  <div class="invalid-feedback">Bitte gib deinen Vornamen ein (mindestens 2 Zeichen, keine Zahlen).</div>
+                </div>
+              </div>
+              <div class="col-sm-6 col-md-5">
+                <div class="form-floating">
+                  <input type="date" class="form-control" id="geburtsdatum" name="geburtsdatum"
+                         required autocomplete="bday" min="1950-01-01" max="2012-11-26">
+                  <label for="geburtsdatum">Geburtsdatum</label>
+                  <div class="invalid-feedback">Bitte wähle ein gültiges Datum. Du musst mindestens 14 Jahre alt sein.</div>
+                </div>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-section" id="adresse">
+              <legend>Adresse</legend>
+              <div class="row g-3">
+              <div class="col-12">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="strasse" name="strasse" placeholder=" "
+                         required maxlength="80" autocomplete="address-line1"
+                         pattern="(?=.*\p{L}.*\p{L}).+ \d{1,4} ?[a-zA-Z]?([\-\/]\d{1,4}[a-zA-Z]?)?" aria-describedby="strasse-hint">
+                  <label for="strasse">Strasse und Nr.</label>
+                  <div class="invalid-feedback">Bitte gib Strasse und Hausnummer ein.</div>
+                </div>
+                  <div id="strasse-hint" class="form-text">Zum Beispiel: Musterstrasse 12a</div>
+              </div>
+              <div class="col-4 col-md-3">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="plz" name="plz" placeholder=" "
+                         required inputmode="numeric" maxlength="4" autocomplete="postal-code"
+                         pattern="[1-9][0-9]{3}">
+                  <label for="plz">PLZ</label>
+                  <div class="invalid-feedback">4 Ziffern</div>
+                </div>
+              </div>
+              <div class="col-8 col-md-9">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="ort" name="ort" placeholder=" "
+                         required maxlength="60" autocomplete="address-level2"
+                         pattern="(?=.*\p{L})[\p{L}\p{M} .'’\-]{2,50}">
+                  <label for="ort">Ort</label>
+                  <div class="invalid-feedback">Bitte gib deinen Wohnort ein.</div>
+                </div>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-section" id="kontakt">
+              <legend>Kontakt</legend>
+              <div class="row g-3">
+              <div class="col-md-7">
+                <div class="form-floating">
+                  <input type="email" class="form-control" id="email" name="email" placeholder=" "
+                         required maxlength="100" autocomplete="email"
+                         pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" aria-describedby="email-hint">
+                  <label for="email">E-Mail</label>
+                  <div class="invalid-feedback">Bitte gib eine gültige E-Mail-Adresse ein.</div>
+                </div>
+                  <div id="email-hint" class="form-text">Zum Beispiel: name@beispiel.ch</div>
+              </div>
+              <div class="col-md-5">
+                <div class="form-floating">
+                  <input type="tel" class="form-control" id="handy" name="handy" placeholder=" "
+                         required maxlength="20" autocomplete="tel"
+                         pattern="(\+41|0041|0) ?7[5-9]( ?[0-9]){7}" aria-describedby="handy-hint">
+                  <label for="handy">Handy-Nummer</label>
+                  <div class="invalid-feedback">Bitte gib eine Schweizer Handy-Nummer ein.</div>
+                </div>
+                  <div id="handy-hint" class="form-text">Zum Beispiel: 079 123 45 67</div>
+              </div>
+              <div class="col-12">
+                <fieldset class="choice">
+                  <legend class="choice-label">Bevorzugte Art der Kontaktaufnahme</legend>
+                  <div class="choice-options">
+                  <input type="radio" class="btn-check" name="kontaktart" id="kontaktart-email" value="email" required>
+                  <label class="btn btn-choice" for="kontaktart-email">E-Mail</label>
+                  <input type="radio" class="btn-check" name="kontaktart" id="kontaktart-anruf" value="anruf" required>
+                  <label class="btn btn-choice" for="kontaktart-anruf">Anruf</label>
+                  <input type="radio" class="btn-check" name="kontaktart" id="kontaktart-sms" value="sms" required>
+                  <label class="btn btn-choice" for="kontaktart-sms">SMS</label>
+                  </div>
+                  <div class="invalid-feedback">Bitte wähle eine Option aus.</div>
+                </fieldset>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-section" id="unterlagen">
+              <legend>Deine Unterlagen</legend>
+              <div class="row g-3">
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control" id="motivation" name="motivation" placeholder=" "
+                            required minlength="100" maxlength="2000" aria-describedby="motivation-hint"></textarea>
+                  <label for="motivation">Motivationsschreiben</label>
+                  <div class="invalid-feedback">Bitte schreibe mindestens 100 Zeichen.</div>
+                </div>
+                <div id="motivation-hint" class="form-text d-flex justify-content-between gap-3">
+                  <span>Warum möchtest du ein Praktikum bei uns machen?</span>
+                  <span id="motivation-count" class="text-nowrap">0 / 2000</span>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="lebenslauf" class="form-label">Lebenslauf</label>
+                <input type="file" class="form-control file-drop" id="lebenslauf" name="lebenslauf"
+                       accept=".pdf,application/pdf" required aria-describedby="lebenslauf-hint">
+                <div id="lebenslauf-error" class="invalid-feedback">Bitte lade deinen Lebenslauf als PDF hoch.</div>
+                <div id="lebenslauf-hint" class="form-text">PDF, höchstens 5 MB. Du kannst die Datei auch auf das Feld ziehen.</div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input type="url" class="form-control optional" id="portfolio" name="portfolio" placeholder=" "
+                         maxlength="200" autocomplete="url"
+                         pattern="https?:\/\/[^\s\/]+\.[^\s]{2,}" aria-describedby="portfolio-hint">
+                  <label for="portfolio">Link zu deinem Portfolio (optional)</label>
+                  <div class="invalid-feedback">Bitte gib eine vollständige Adresse ein, die mit https:// oder http:// beginnt.</div>
+                </div>
+                  <div id="portfolio-hint" class="form-text">Zum Beispiel: https://www.mein-portfolio.ch</div>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-section" id="datenschutz">
+              <legend>Datenschutz</legend>
+              <div class="row g-3">
+              <div class="col-12">
+                <p class="mb-3">Lies zuerst die
+                  <a class="form-link" href="https://www.edoeb.admin.ch/" target="_blank" rel="noopener noreferrer">Datenschutzbestimmungen
+                    <span aria-hidden="true">↗</span><span class="visually-hidden">(externe Seite, neuer Tab)</span></a>.</p>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="einwilligung" name="einwilligung" value="ja" required>
+                  <label class="form-check-label" for="einwilligung">Ich akzeptiere die Datenschutzbestimmungen.</label>
+                  <div class="invalid-feedback">Ohne deine Zustimmung können wir die Bewerbung nicht annehmen.</div>
+                </div>
+              </div>
+              </div>
+            </fieldset>
+
+          <div id="form-alert" class="visually-hidden" role="alert"></div>
+          <button type="submit" class="btn btn-send">
+            <svg class="mail-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+            Bewerbung senden
+          </button>
+        </form>
+
+        <!-- Rückmeldung nach erfolgreicher Prüfung -->
+        <section id="success" class="success" tabindex="-1" aria-labelledby="success-title" hidden>
+          <svg class="success-icon" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m4 7 8 6 8-6"/>
+          </svg>
+          <h2 id="success-title">Alles korrekt ausgefüllt</h2>
+          <p>Deine Bewerbung wurde noch <strong>nicht</strong> übermittelt, weil der Speicher-Endpoint noch fehlt.</p>
+          <button type="button" id="back-btn" class="btn btn-hero">Zurück zum Formular</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer py-4">
+    <div class="container-xl small">Berufsschul-Projekt · Bewerbungsformular</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="bewerbung.js"></script>
+</body>
+</html>

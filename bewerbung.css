@@ -1,0 +1,260 @@
+/* ==========================================================
+   Bewerbungsformular (ergänzt styles.css)
+   ========================================================== */
+
+/* 1) Bootstrap-Variablen für gültig / ungültig */
+:root,
+[data-bs-theme="dark"] {
+  --invalid: #ff8f87;
+  --bs-form-valid-color: var(--turquoise);
+  --bs-form-valid-border-color: var(--turquoise);
+  --bs-form-invalid-color: var(--invalid);
+  --bs-form-invalid-border-color: var(--invalid);
+}
+
+.apply { padding-top: calc(var(--nav-space) + 1rem); padding-bottom: 2rem; }
+
+/* 2) Linke Spalte mit Fortschritt */
+.apply-aside {
+  padding: 2rem;
+  background: radial-gradient(ellipse at 100% 0, #12615e 0%, var(--night) 65%);
+  border: 1px solid rgba(53, 214, 201, .22);
+  border-radius: 1.75rem;
+}
+@media (min-width: 992px) and (min-height: 620px) {
+  .apply-aside { position: sticky; top: var(--nav-space); }
+}
+.apply-aside h1 { font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.15; margin-bottom: 1rem; }
+.apply-aside .progress { --bs-progress-bg: var(--black); --bs-progress-bar-bg: var(--turquoise); --bs-progress-height: .6rem; --bs-progress-border-radius: 1rem; }
+.apply-aside .progress-bar { width: 0; border-radius: 1rem; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+
+.steps { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.steps a {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 2rem;
+  transition: background-color .25s, color .25s, transform .25s;
+}
+/* Pseudoklassen für Links */
+.steps a:visited { color: var(--white); }
+.steps a:hover { background: rgba(53, 214, 201, .14); color: var(--turquoise); transform: translateX(4px); }
+.steps a:active { background: rgba(53, 214, 201, .28); }
+
+.step-mark {
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 2px solid rgba(53, 214, 201, .5);
+  border-radius: 50%;
+  transition: background-color .3s, border-color .3s;
+}
+.step-mark::after {
+  content: "";
+  width: .35rem;
+  height: .65rem;
+  border: solid var(--black);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform .35s cubic-bezier(.3, 1.8, .5, 1);
+}
+.steps a.done .step-mark { background: var(--turquoise); border-color: var(--turquoise); }
+.steps a.done .step-mark::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+
+/* 3) Formular-Abschnitte */
+.form-section {
+  margin-bottom: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--night);
+  border: 1px solid rgba(53, 214, 201, .18);
+  border-radius: 1.75rem;
+  scroll-margin-top: var(--nav-space);
+  transition: border-color .35s;
+  animation: rise .7s both ease-out;
+}
+.form-section:nth-of-type(2) { animation-delay: .1s; }
+.form-section:nth-of-type(3) { animation-delay: .2s; }
+.form-section:nth-of-type(4) { animation-delay: .3s; }
+.form-section:nth-of-type(5) { animation-delay: .4s; }
+/* Der Abschnitt, in dem man gerade tippt, leuchtet */
+.form-section:focus-within { border-color: var(--turquoise); }
+/* legend wie eine normale Überschrift innerhalb der Karte darstellen */
+.form-section > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.75rem;
+}
+.form-section > legend + * { clear: left; }
+
+/* 4) Eingabefelder */
+.apply-form .form-control {
+  background-color: var(--black);
+  border: 1px solid rgba(238, 250, 248, .22);
+  border-radius: .9rem;
+  transition: border-color .25s, box-shadow .25s;
+}
+.apply-form .form-control:hover { border-color: rgba(53, 214, 201, .6); }
+.apply-form .form-control:focus {
+  outline: none;
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 .25rem rgba(53, 214, 201, .22);
+}
+.apply-form textarea.form-control { height: 12rem; resize: vertical; }
+.apply-form .form-text { padding-inline: .25rem; color: rgba(238, 250, 248, .65); }
+.apply-form input[type="date"] { color-scheme: dark; }
+
+/* Datei-Feld als grosse Ablagefläche */
+.apply-form .file-drop { padding: 1.5rem 1rem; border-style: dashed; cursor: pointer; }
+.apply-form .file-drop::file-selector-button {
+  margin: -1.5rem 1rem -1.5rem -1rem;
+  padding: 1.5rem 1.25rem;
+  background: var(--lagoon);
+  color: var(--white);
+  font-weight: 700;
+  transition: background-color .25s, color .25s;
+}
+.apply-form .file-drop:hover::file-selector-button { background: var(--turquoise); color: var(--black); }
+.apply-form .file-drop.dragging { border-color: var(--turquoise); box-shadow: 0 0 0 .25rem rgba(53, 214, 201, .22); }
+
+/* 5) Auswahl-Knöpfe (Radio-Buttons) */
+.choice-label { float: none; margin-bottom: .5rem; font-size: 1rem; }
+.choice-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.btn-choice {
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: var(--black);
+  --bs-btn-border-color: rgba(238, 250, 248, .22);
+  --bs-btn-hover-color: var(--turquoise);
+  --bs-btn-hover-bg: var(--black);
+  --bs-btn-hover-border-color: var(--turquoise);
+  --bs-btn-active-color: var(--black);
+  --bs-btn-active-bg: var(--turquoise);
+  --bs-btn-active-border-color: var(--turquoise);
+  --bs-btn-border-radius: 2rem;
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: .55rem;
+  transition: color .2s, background-color .2s, border-color .2s, transform .2s;
+}
+.btn-check + .btn-choice:hover { transform: translateY(-2px); }
+.btn-check:focus-visible + .btn-choice { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+.btn-check:checked + .btn-choice { font-weight: 700; animation: pop .35s ease-out; }
+.btn-check:checked + .btn-choice::before { content: "✓ "; }
+.btn-check:checked + .btn-choice:hover { background: var(--mist); border-color: var(--mist); color: var(--black); }
+
+/* 6) Checkbox und externer Link */
+.apply-form .form-check-input { width: 1.35rem; height: 1.35rem; margin-left: -1.9rem; margin-top: .1rem; cursor: pointer; transition: transform .2s, border-color .2s; }
+.apply-form .form-check { padding-left: 1.9rem; }
+.apply-form .form-check-label { cursor: pointer; }
+.apply-form .form-check-input:hover { border-color: var(--turquoise); transform: scale(1.12); }
+.apply-form .form-check-input:focus { box-shadow: 0 0 0 .25rem rgba(53, 214, 201, .22); }
+.apply-form .form-check-input:checked { background-color: var(--turquoise); border-color: var(--turquoise); animation: pop .35s ease-out; }
+
+.form-link { color: var(--turquoise); text-underline-offset: .25em; transition: color .2s, text-underline-offset .2s; }
+.form-link:visited { color: #8fdcd5; }
+.form-link:hover { color: var(--mist); text-underline-offset: .4em; }
+.form-link:active { color: var(--white); }
+
+/* 7) Validierung sichtbar machen
+   :user-valid / :user-invalid greifen erst, nachdem man das Feld bearbeitet hat.
+   .was-validated (Bootstrap) markiert beim Absenden alle Felder.            */
+.apply-form .form-control:user-valid,
+.apply-form.was-validated .form-control:valid {
+  border-color: var(--turquoise);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2335d6c9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='m3 8.5 3.5 3.5L13 4.5'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 1.1rem;
+  padding-right: 2.75rem;
+}
+.apply-form textarea.form-control:user-valid,
+.apply-form.was-validated textarea.form-control:valid { background-position: right .9rem top 1rem; }
+/* Datum und Datei haben rechts eigene Bedienelemente: kein Häkchen */
+.apply-form input[type="date"].form-control:valid,
+.apply-form input[type="file"].form-control:valid { background-image: none; padding-right: 1rem; }
+/* Leeres optionales Feld bleibt neutral */
+.apply-form .form-control.optional:placeholder-shown {
+  border-color: rgba(238, 250, 248, .22);
+  background-image: none;
+}
+
+.apply-form .form-control:user-invalid,
+.apply-form.was-validated .form-control:invalid {
+  border-color: var(--invalid);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ff8f87' stroke-width='2' stroke-linecap='round'%3e%3ccircle cx='8' cy='8' r='6.5'/%3e%3cpath d='M8 4.5v4M8 11.3v.2'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right .9rem center;
+  background-size: 1.1rem;
+  animation: shake .35s;
+}
+.apply-form textarea.form-control:user-invalid,
+.apply-form.was-validated textarea.form-control:invalid { background-position: right .9rem top 1rem; }
+.apply-form input[type="date"].form-control:invalid,
+.apply-form input[type="file"].form-control:invalid { background-image: none; }
+.apply-form .form-control:focus:user-invalid { box-shadow: 0 0 0 .25rem rgba(255, 143, 135, .22); }
+
+/* Fehlermeldungen einblenden */
+.apply-form .form-control:user-invalid ~ .invalid-feedback,
+.apply-form .form-check-input:user-invalid ~ .invalid-feedback,
+.apply-form .choice:has(.btn-check:user-invalid) .invalid-feedback,
+.apply-form.was-validated .choice:has(.btn-check:invalid) .invalid-feedback { display: block; animation: rise .3s ease-out; }
+.apply-form.was-validated .btn-check:invalid + .btn-choice { border-color: var(--invalid); }
+.apply-form .form-check-input:user-invalid { border-color: var(--invalid); }
+/* Angekreuzte Checkbox: Text bleibt weiss */
+.apply-form .form-check-input:valid ~ .form-check-label { color: var(--white); }
+
+/* 8) Senden-Button mit Mail-Icon */
+.btn-send {
+  --bs-btn-color: var(--black);
+  --bs-btn-bg: var(--turquoise);
+  --bs-btn-border-color: var(--turquoise);
+  --bs-btn-hover-color: var(--black);
+  --bs-btn-hover-bg: var(--mist);
+  --bs-btn-hover-border-color: var(--mist);
+  --bs-btn-active-color: var(--black);
+  --bs-btn-active-bg: var(--mist);
+  --bs-btn-active-border-color: var(--mist);
+  --bs-btn-border-radius: 3rem;
+  --bs-btn-padding-x: 2rem;
+  --bs-btn-padding-y: .9rem;
+  --bs-btn-font-size: 1.125rem;
+  --bs-btn-font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  transition: background-color .25s, border-color .25s, transform .25s, box-shadow .25s;
+}
+.btn-send:hover { transform: translateY(-3px); box-shadow: 0 .75rem 1.75rem rgba(53, 214, 201, .3); }
+.btn-send:active { transform: translateY(0); }
+.mail-icon { transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); }
+.btn-send:hover .mail-icon,
+.btn-send:focus-visible .mail-icon { transform: rotate(-12deg) scale(1.18); }
+@media (max-width: 575.98px) { .btn-send { width: 100%; } }
+
+/* 9) Erfolgsmeldung */
+.success {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--night);
+  border: 1px solid var(--turquoise);
+  border-radius: 1.75rem;
+  scroll-margin-top: var(--nav-space);
+  animation: rise .5s both ease-out;
+}
+.success:focus { outline: none; }
+.success-icon { margin-bottom: 1rem; color: var(--turquoise); animation: fly-in .9s both cubic-bezier(.2, 1.3, .4, 1); }
+
+/* 10) Animationen */
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes pop { 50% { transform: scale(1.08); } }
+@keyframes shake { 25% { translate: -5px 0; } 75% { translate: 5px 0; } }
+@keyframes fly-in { from { opacity: 0; transform: translate(-6rem, 2rem) rotate(-30deg) scale(.5); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .apply *, .apply *::after { animation: none !important; transition: none !important; }
+}
