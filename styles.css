@@ -1,99 +1,247 @@
 /* ==========================================================
-   Eigene Styles – nach Bootstrap-Empfehlung über CSS-Variablen
+   Türkis und Schwarz: ruhige, abgerundete Karten
    ========================================================== */
 
-/* 1) Globale Bootstrap-Variablen überschreiben (Light-Theme) */
+/* 1) Farben und Bootstrap-Variablen */
 :root,
-[data-bs-theme="light"] {
-  /* Primärfarbe: Petrol-Blau. Bootstrap braucht zusätzlich die RGB-Variante. */
-  --bs-primary: #1f6f78;
-  --bs-primary-rgb: 31, 111, 120;
-  --bs-link-color: #1f6f78;
-  --bs-link-color-rgb: 31, 111, 120;
-  --bs-link-hover-color: #154f56;
-  --bs-link-hover-color-rgb: 21, 79, 86;
+[data-bs-theme="dark"] {
+  --black: #030708;
+  --night: #0b1517;
+  --lagoon: #0d4a49;
+  --turquoise: #35d6c9;
+  --mist: #d6f6f2;
+  --white: #eefaf8;
 
-  /* Hintergrund und Text */
-  --bs-body-bg: #eef3f3;
-  --bs-body-color: #1d2b2e;
-  --bs-body-font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --bs-primary: #35d6c9;
+  --bs-primary-rgb: 53, 214, 201;
+  --bs-body-bg: var(--black);
+  --bs-body-color: var(--white);
+  --bs-body-font-family: "Manrope", system-ui, sans-serif;
+  --display: "Marcellus", Georgia, serif;
 
-  /* Rundungen */
-  --bs-border-radius: 0.5rem;
-  --bs-border-radius-lg: 0.9rem;
-
-  /* Eigene Variablen: Präfix "app" verhindert Kollisionen mit Bootstrap */
-  --app-surface: #ffffff;
-  --app-output-bg: #f6f9f9;
-  --app-border: #d4e0e1;
-  --app-nav-bg: #12363b;
+  --nav-space: 5.5rem;   /* Platz für die schwebende Navigation */
+  --peek: .65rem;        /* sichtbarer Rand der darunterliegenden Karten */
 }
 
-/* 2) Button-Farben: Bootstrap-Buttons lesen eigene --bs-btn-* Variablen */
-.btn-primary {
-  --bs-btn-bg: var(--bs-primary);
-  --bs-btn-border-color: var(--bs-primary);
-  --bs-btn-hover-bg: #185b63;
-  --bs-btn-hover-border-color: #185b63;
-  --bs-btn-active-bg: #154f56;
-  --bs-btn-active-border-color: #154f56;
-  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
-}
+/* ScrollTrigger braucht natives, direktes Scrollen */
+:root { scroll-behavior: auto; }
+/* clip statt hidden, damit position: sticky weiter funktioniert */
+html, body { overflow-x: clip; }
 
-/* 3) Navigation */
+h1, h2 { font-family: var(--display); font-weight: 400; }
+:focus-visible { outline: 3px solid var(--turquoise); outline-offset: 3px; }
+.tone-turquoise :focus-visible,
+.tone-mist :focus-visible { outline-color: var(--black); }
+
+/* 2) Schwebende Navigation */
 .app-navbar {
-  background-color: var(--app-nav-bg);
-  --bs-navbar-brand-color: #ffffff;
-  --bs-navbar-brand-hover-color: #ffffff;
-  --bs-navbar-color: rgba(255, 255, 255, 0.75);
-  --bs-navbar-hover-color: #ffffff;
-  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.4);
-  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  margin: .75rem 1rem;
+  padding: .45rem .5rem;
+  background: rgba(3, 7, 8, .85);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(53, 214, 201, .25);
+  border-radius: 2rem;
+  --bs-navbar-brand-color: var(--white);
+  --bs-navbar-brand-hover-color: var(--turquoise);
+  --bs-navbar-color: rgba(238, 250, 248, .75);
+  --bs-navbar-hover-color: var(--turquoise);
+  --bs-navbar-active-color: var(--black);
 }
-
-/* 4) Feature-Karten: Bootstrap-Card-Variablen statt eigener Werte */
-.feature-card {
-  --bs-card-bg: var(--app-surface);
-  --bs-card-border-color: var(--app-border);
-  --bs-card-border-radius: var(--bs-border-radius-lg);
-  --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 1px);
+.app-navbar .navbar-brand { font-family: var(--display); padding-left: .75rem; }
+.app-navbar .nav-link {
+  padding-inline: 1rem !important;
+  border-radius: 2rem;
+  transition: color .25s, background-color .25s;
 }
+.app-navbar .nav-link.active { background: var(--turquoise); }
 
-/* 5) Ausgabebereich, in den später die Daten geladen werden */
-.output-box {
+/* 3) Hero mit Höhenlinien und Überschriften-Panel */
+.hero { padding: var(--nav-space) 1rem 1rem; }
+.hero-frame {
+  position: relative;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 11rem;
-  padding: 1rem;
-  background-color: var(--app-output-bg);
-  border: 1px dashed var(--app-border);
-  border-radius: var(--bs-border-radius);
-  text-align: center;
+  align-items: flex-end;
+  min-height: calc(100vh - var(--nav-space) - 1rem);
+  min-height: calc(100svh - var(--nav-space) - 1rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: radial-gradient(ellipse at 70% 45%, #12615e 0%, var(--night) 55%, #071012 100%);
+  border: 1px solid rgba(53, 214, 201, .2);
+  border-radius: 2.5rem;
+  overflow: hidden;
 }
-
-.output-box-map {
-  min-height: 16rem;
-}
-
-.output-box img {
-  max-width: 100%;
-  max-height: 20rem;
-  border-radius: var(--bs-border-radius);
-}
-
-/* 6) Footer */
-.app-footer {
-  border-top: 1px solid var(--app-border);
-}
-
-/* ---------- Ergänzungen für die Features ---------- */
-/* Karte füllt den Ausgabebereich */
-#leaflet-map {
+.contours {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 20rem;
-  border-radius: var(--bs-border-radius);
+  height: 100%;
+  fill: none;
+  stroke: var(--turquoise);
+  stroke-width: 1.2;
+}
+.hero-panel {
+  position: relative;
+  max-width: 42rem;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background: rgba(3, 7, 8, .72);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(53, 214, 201, .3);
+  border-radius: 2rem;
+}
+.hero-panel h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.08; margin-bottom: 1rem; }
+.hero-panel p { max-width: 28rem; font-size: 1.1rem; color: rgba(238, 250, 248, .8); }
+.mask { display: block; overflow: hidden; padding-bottom: .08em; }
+.rise { display: block; }
+
+/* 4) Buttons */
+.btn-hero,
+.btn-panel {
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: .8rem;
+  --bs-btn-font-weight: 700;
+  --bs-btn-border-radius: 3rem;
+}
+.btn-hero {
+  --bs-btn-bg: var(--turquoise);
+  --bs-btn-color: var(--black);
+  --bs-btn-border-color: var(--turquoise);
+  --bs-btn-hover-bg: var(--mist);
+  --bs-btn-hover-color: var(--black);
+  --bs-btn-hover-border-color: var(--mist);
+  --bs-btn-active-bg: var(--mist);
+  --bs-btn-active-color: var(--black);
+  --bs-btn-active-border-color: var(--mist);
+}
+.btn-panel {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-color: var(--panel-bg);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-color: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-color: var(--panel-bg);
+  --bs-btn-active-border-color: var(--accent);
 }
 
-/* Liste der Ladestationen */
-#charging-output .list-group { --bs-list-group-border-color: var(--app-border); }
+/* 5) Laufband */
+.band { padding: 2.25rem 0; overflow: hidden; }
+.band-track { display: flex; width: max-content; }
+.band-group { display: flex; align-items: center; }
+.band span { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.75rem); color: var(--mist); white-space: nowrap; }
+.band i { width: .5rem; height: .5rem; margin: 0 2.5rem; background: var(--turquoise); border-radius: 50%; }
+
+/* 6) Karten (Grundlayout: untereinander) */
+.stack { padding: 0 1rem 2rem; }
+.scene { margin-bottom: 1.5rem; scroll-margin-top: var(--nav-space); }
+.panel {
+  --panel-bg: var(--night);
+  --panel-ink: var(--white);
+  --accent: var(--turquoise);
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  border: 1px solid rgba(53, 214, 201, .22);
+  border-radius: 2.25rem;
+  overflow: hidden;
+  transform-origin: 50% 0;
+}
+.tone-turquoise .panel { --panel-bg: var(--turquoise); --panel-ink: var(--black); --accent: var(--black); }
+.tone-lagoon .panel    { --panel-bg: var(--lagoon);    --accent: var(--mist); }
+.tone-mist .panel      { --panel-bg: var(--mist);      --panel-ink: var(--black); --accent: var(--black); }
+.tone-black .panel     { --panel-bg: #000; border-color: var(--turquoise); }
+
+/* Lichtschein, der dem Mauszeiger folgt */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(28rem circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .13), transparent 70%);
+  opacity: 0;
+  transition: opacity .4s;
+  pointer-events: none;
+}
+.panel:hover::before { opacity: 1; }
+/* Abdunkeln, wenn die nächste Karte darüber gleitet */
+.shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+.panel-row { position: relative; }
+.panel-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.panel-text h2 { font-size: clamp(2.1rem, 4.2vw, 4rem); line-height: 1.12; margin-bottom: 1rem; }
+.panel-text p { max-width: 24rem; margin-bottom: 1.75rem; font-size: 1.1rem; }
+.word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.word > span { display: inline-block; }
+
+/* 7) Ausgabebereich */
+.panel-media { display: flex; }
+.stage {
+  position: relative;
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid rgba(53, 214, 201, .2);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: transform .45s ease, box-shadow .45s ease, border-color .45s ease;
+}
+@media (hover: hover) {
+  .stage:hover {
+    transform: translateY(-6px);
+    border-color: var(--turquoise);
+    box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, .35);
+  }
+}
+.output-box { display: flex; min-height: 20rem; padding: 1.5rem; text-align: center; overflow: auto; }
+.output-box > * { margin: auto; }
+.output-box img { max-width: 100%; max-height: 28rem; border-radius: 1rem; }
+.output-box-map { isolation: isolate; padding: 0; min-height: 22rem; }
+#leaflet-map { width: 100%; height: 22rem; color: var(--black); }
+
+.big-number,
+.mid-number { font-family: var(--display); line-height: 1.15; overflow-wrap: anywhere; }
+.big-number { font-size: clamp(2.5rem, 5.5vw, 5rem); color: var(--turquoise); }
+.mid-number { font-size: clamp(2.1rem, 3.5vw, 3.5rem); }
+.mid-number small { font-family: var(--bs-body-font-family); font-size: .4em; }
+
+#charging-output .list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--white);
+  --bs-list-group-border-color: rgba(53, 214, 201, .22);
+  --bs-list-group-border-radius: 1rem;
+}
+#charging-output .list-group-item { transition: background-color .25s; }
+#charging-output .list-group-item:hover { background: rgba(53, 214, 201, .12); }
+
+.request { display: block; max-width: 28rem; color: var(--turquoise); font-size: 1rem; overflow-wrap: anywhere; }
+
+/* 8) Footer */
+.app-footer { padding-inline: 1.5rem; color: rgba(238, 250, 248, .65); }
+
+/* 9) Grosse Bildschirme: Karten stapeln sich (Klasse setzt animations.js) */
+.is-stacked .scene {
+  position: sticky;
+  top: calc(var(--nav-space) + var(--i) * var(--peek));
+  /* gleiche Höhe für alle, damit jede Karte ganz ins Fenster passt */
+  height: calc(100vh - var(--nav-space) - 5 * var(--peek) - 1rem);
+  margin-bottom: 18vh;
+}
+.is-stacked .panel { height: 100%; }
+.is-stacked .panel-row { height: 100%; flex-wrap: nowrap; }
+.is-stacked .panel-row > * { min-height: 0; }
+.is-stacked .scene:nth-child(even) .panel-text { order: 2; padding-left: 2rem; }
+.is-stacked .output-box { position: absolute; inset: 0; min-height: 0; }
+.is-stacked .output-box img { max-height: 100%; min-height: 0; object-fit: contain; }
+.is-stacked #leaflet-map { height: 100%; }
+
+@media (min-width: 992px) and (max-height: 760px) {
+  .is-stacked .panel { padding-block: 1.5rem; }
+  .is-stacked .output-box:not(.output-box-map) { padding-block: .75rem; }
+  .is-stacked #charging-output .list-group { --bs-list-group-item-padding-y: .3rem; }
+}
+
+/* 10) Kleine Bildschirme */
+@media (max-width: 991.98px) {
+  .app-navbar .navbar-nav { padding-top: .5rem; }
+  .hero-frame, .panel { border-radius: 1.5rem; }
+  .hero-panel { border-radius: 1.25rem; }
+}

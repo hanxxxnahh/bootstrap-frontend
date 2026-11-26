@@ -21,6 +21,11 @@ function showLoading($box) {
   $box.html('<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Lädt…</span></div>');
 }
 
+// Meldet animations.js, dass neue Daten angezeigt werden
+function announce(type, $box) {
+  $(document).trigger("daten:neu", [type, $box]);
+}
+
 function showError($box, message) {
   $box.empty().append($('<div class="text-danger">').text(message));
 }
@@ -35,6 +40,7 @@ $("#cat-btn").on("click", function () {
   $.getJSON(API.cat)
     .done(function (data) {
       $out.empty().append($("<img>").attr({ src: data[0].url, alt: "Zufällige Katze" }));
+      announce("cat", $out);
     })
     .fail(function () {
       showError($out, "Das Katzenbild konnte nicht geladen werden.");
@@ -57,11 +63,12 @@ $("#bitcoin-btn").on("click", function () {
       const price = data.bitcoin; // { usd: ..., chf: ... }
       $out.html(
         `<div>
-           <div class="fs-2 fw-semibold">${formatMoney(price.usd, "USD")}</div>
-           <div class="fs-2 fw-semibold">${formatMoney(price.chf, "CHF")}</div>
-           <div class="small text-body-secondary mt-2">Preis für 1 BTC</div>
+           <div class="big-number" data-count="${price.chf}" data-format="CHF">${formatMoney(price.chf, "CHF")}</div>
+           <div class="mid-number" data-count="${price.usd}" data-format="USD">${formatMoney(price.usd, "USD")}</div>
+           <div class="text-body-secondary mt-3">Preis für 1 BTC</div>
          </div>`
       );
+      announce("bitcoin", $out);
     })
     .fail(function () {
       showError($out, "Der Bitcoin-Preis konnte nicht geladen werden (evtl. zu viele Anfragen, bitte kurz warten).");
@@ -79,13 +86,19 @@ $("#weather-btn").on("click", function () {
     .done(function (data) {
       const d = data.daily;
       const u = data.daily_units;
-      $out.html(
-        `<div>
-           <div class="fs-5">Höchstwert: <strong>${d.temperature_2m_max[0]} ${u.temperature_2m_max}</strong></div>
-           <div class="fs-5">Tiefstwert: <strong>${d.temperature_2m_min[0]} ${u.temperature_2m_min}</strong></div>
-           <div class="fs-5">Niederschlag: <strong>${d.precipitation_sum[0]} ${u.precipitation_sum}</strong></div>
-         </div>`
-      );
+      const values = [
+        ["Höchstwert", d.temperature_2m_max[0], u.temperature_2m_max],
+        ["Tiefstwert", d.temperature_2m_min[0], u.temperature_2m_min],
+        ["Niederschlag", d.precipitation_sum[0], u.precipitation_sum],
+      ];
+      const columns = values.map(function ([label, value, unit]) {
+        return `<div class="col-12 col-sm-4">
+                  <div class="mid-number"><span data-count="${value}">${value}</span> <small>${unit}</small></div>
+                  <div class="text-body-secondary">${label}</div>
+                </div>`;
+      }).join("");
+      $out.html(`<div class="row g-4 w-100">${columns}</div>`);
+      announce("weather", $out);
     })
     .fail(function () {
       showError($out, "Die Wetterdaten konnten nicht geladen werden.");
@@ -161,6 +174,7 @@ $("#charging-btn").on("click", function () {
           .appendTo($list);
       });
       $out.empty().append($list);
+      announce("charging", $out);
     })
     .fail(function () {
       showError($out, "Die Ladestationen konnten nicht geladen werden.");
@@ -176,12 +190,28 @@ $("#map-btn").on("click", function () {
   if (!map) {
     // Platzhalter ersetzen und Karte einmalig erstellen
     $("#map-output").empty().append('<div id="leaflet-map"></div>');
-    map = L.map("leaflet-map");
+    // Mausrad scrollt die Seite statt die Karte zu zoomen (Zoom über + / −)
+    map = L.map("leaflet-map", { scrollWheelZoom: false });
     L.tileLayer(
       "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg",
       { maxZoom: 18, attribution: "&copy; swisstopo" }
     ).addTo(map);
     L.marker([LAT, LON]).addTo(map).bindPopup("Zürich");
   }
+  map.invalidateSize();
   map.setView([LAT, LON], 14); // Ausschnitt auf Zürich zentrieren
+  announce("map", $("#map-output"));
+});
+
+// ==========================================================
+// f) Lieblingstier: Google-Bildersuche (GET-Request)
+// ==========================================================
+$("#panther-btn").on("click", function () {
+  // Parameter der GET-Anfrage: q = Suchbegriff, udm=2 = Bildersuche
+  // "Tier" im Suchbegriff, damit nicht der Marvel-Film erscheint
+  const params = new URLSearchParams({ q: "schwarzer Panther Tier", udm: "2" });
+  const url = `https://www.google.com/search?${params}`;
+
+  // Die Grössenangabe sorgt für ein neues Fenster statt nur eines neuen Tabs
+  window.open(url, "_blank", "noopener,noreferrer,width=1000,height=700");
 });
