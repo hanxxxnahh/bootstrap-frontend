@@ -488,3 +488,17 @@ html.has-cursor, html.has-cursor * { cursor: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .aurora span, .navbar-brand::before, .feature-card::after { animation: none !important; }
 }
+
+
+/* Panther-Karte: angezeigte GET-Anfrage */
+code.request {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--app-accent);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--app-border);
+  border-radius: 0.7rem;
+  overflow-wrap: anywhere;
+}
