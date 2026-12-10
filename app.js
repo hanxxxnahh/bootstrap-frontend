@@ -188,6 +188,16 @@ $("#map-btn").on("click", function () {
 
 
 // ==========================================================
+// f) Panther: GET-Anfrage an die Google-Bildersuche (neues Fenster)
+// ==========================================================
+const PANTHER_URL = "https://www.google.com/search?q=schwarzer+Panther+Tier&udm=2";
+
+$("#panther-btn").on("click", function () {
+  window.open(PANTHER_URL, "_blank", "noopener");
+});
+
+
+// ==========================================================
 // ==========================================================
 //  VISUELLE EBENE (nur Optik – keine Änderung an Inhalt/Logik)
 //  GSAP     → Intro, Scroll-Animationen, Cursor, Scramble, Count-up, Burst
