@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Web-Dashboard</title>
 
-  <!-- Schriften -->
+  <!-- Google Fonts (nur Optik) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Marcellus&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Markiert "JS aktiv" (für Intro/Cursor) + Sicherheitsnetz: Intro verschwindet spätestens nach 6 s -->
+  <script>
+    document.documentElement.classList.add("js");
+    setTimeout(function () { document.documentElement.classList.add("loaded"); }, 6000);
+  </script>
+
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Leaflet CSS (Karte) -->
@@ -18,9 +25,22 @@
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg app-navbar fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#top">Web-Dashboard</a>
+  <!-- Dekoration (rein optisch): Intro, Cursor, Aurora, Three.js-Hintergrund, Scroll-Fortschritt, Körnung -->
+  <div class="preloader" aria-hidden="true">
+    <div class="pl-panel pl-top"></div>
+    <div class="pl-panel pl-bottom"></div>
+    <div class="pl-line"></div>
+  </div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="bg3d" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">Web-Dashboard</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
               aria-controls="navMenu" aria-expanded="false" aria-label="Menü umschalten">
         <span class="navbar-toggler-icon"></span>
@@ -39,194 +59,107 @@
     </div>
   </nav>
 
-  <header class="hero" id="top">
-    <div class="hero-frame">
-      <svg class="contours" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g class="contour-group">
-          <path d="M952 360C953 362 954 363 955 365C955 367 956 369 956 371C955 372 955 374 954 376C953 378 952 379 950 381C949 382 947 383 944 384C942 385 940 386 937 386C935 387 932 387 929 387C927 387 924 387 922 387C919 386 917 386 915 385C913 385 911 384 909 384C907 383 906 383 904 383C903 382 901 382 900 382C899 382 897 382 896 383C894 383 893 383 891 384C889 384 887 385 885 385C883 386 881 386 878 387C876 387 873 387 871 387C868 387 865 387 863 386C860 386 858 385 856 384C853 383 851 382 850 381C848 379 847 378 846 376C845 374 845 372 844 371C844 369 845 367 845 365C846 363 847 362 848 360C849 358 851 357 852 356C854 354 856 353 857 352C859 351 860 350 862 349C863 348 864 347 866 346C867 345 868 344 869 343C870 342 871 341 872 340C873 339 874 338 875 337C876 336 877 334 878 333C880 332 881 331 883 330C884 329 886 328 888 327C890 326 892 326 894 325C896 325 898 325 900 325C902 325 904 325 906 325C908 326 910 326 912 327C914 328 916 329 917 330C919 331 920 332 922 333C923 334 924 336 925 337C926 338 927 339 928 340C929 341 930 342 931 343C932 344 933 345 934 346C936 347 937 348 938 349C940 350 941 351 943 352C944 353 946 354 948 356C949 357 951 358 952 360Z" opacity="0.95"/>
-          <path d="M1010 360C1012 363 1014 367 1014 371C1015 374 1015 378 1014 382C1014 385 1012 389 1010 393C1008 396 1005 399 1002 402C999 405 995 407 990 409C986 411 981 413 976 415C972 416 967 417 962 417C957 418 952 418 947 418C943 418 938 418 934 418C929 418 925 418 922 417C918 417 914 417 910 417C907 417 904 417 900 417C896 417 893 417 889 418C886 418 882 419 878 419C874 419 870 420 865 420C861 420 856 420 852 420C847 419 842 419 838 418C833 417 829 415 825 414C821 412 816 410 813 408C810 405 806 402 804 400C801 397 799 393 798 390C796 387 796 383 795 380C795 377 795 373 796 370C796 366 797 363 798 360C800 357 801 354 803 351C804 348 806 345 808 342C810 340 811 337 813 334C815 332 817 329 819 327C821 324 822 321 825 319C827 316 829 313 831 311C834 308 836 306 839 303C842 301 845 298 848 296C852 294 856 292 860 291C864 289 868 288 873 287C877 286 882 285 886 285C891 285 896 285 900 286C904 287 909 288 913 289C917 290 921 292 925 294C929 296 932 298 935 300C938 302 941 304 944 306C947 308 949 310 952 312C954 314 957 316 959 318C962 320 964 322 967 323C970 325 973 327 976 329C979 331 982 333 985 335C988 337 991 339 994 342C997 345 1001 347 1003 350C1006 353 1008 357 1010 360Z" opacity="0.89"/>
-          <path d="M1068 360C1070 365 1072 371 1072 376C1073 382 1072 387 1071 393C1070 398 1067 403 1064 408C1060 413 1056 418 1051 422C1046 426 1040 430 1034 433C1028 437 1021 439 1014 442C1008 444 1001 446 994 447C987 448 980 449 973 450C966 451 960 452 953 452C947 453 941 453 935 453C929 454 923 454 917 454C912 455 906 455 900 455C894 456 888 456 882 457C876 457 870 457 863 457C857 457 850 457 844 457C837 456 831 455 824 454C818 452 811 451 805 448C799 446 793 443 787 440C782 437 777 433 773 430C769 426 765 421 762 417C759 412 757 408 755 403C753 398 752 393 752 388C751 384 751 379 751 374C751 369 752 365 753 360C754 355 755 351 756 346C757 342 759 338 760 333C761 329 763 324 765 320C766 316 768 311 770 307C772 302 775 298 778 293C780 289 784 284 787 280C791 275 796 271 800 267C805 264 811 260 817 257C822 254 829 251 836 249C842 247 850 246 857 245C864 244 871 244 879 244C886 244 893 246 900 247C907 248 914 251 920 253C926 255 932 258 937 261C943 264 948 267 952 270C957 273 961 276 966 279C970 282 974 285 978 288C982 291 986 293 990 296C994 299 998 301 1003 304C1007 306 1012 309 1017 312C1021 315 1027 318 1031 321C1036 325 1041 328 1046 332C1050 336 1055 340 1058 345C1062 350 1065 355 1068 360Z" opacity="0.82"/>
-          <path d="M1123 360C1125 367 1126 374 1126 381C1126 388 1125 396 1123 403C1120 409 1117 416 1112 423C1108 429 1102 435 1096 441C1089 446 1082 451 1074 455C1067 460 1058 464 1050 467C1042 470 1033 473 1025 476C1016 478 1008 480 999 482C991 484 982 486 974 488C966 489 958 490 950 492C941 493 933 494 925 495C917 497 908 498 900 498C892 499 883 500 874 500C865 500 856 500 848 500C839 499 830 498 821 496C812 495 803 493 795 490C787 487 778 484 771 480C764 476 757 471 751 466C745 461 739 456 735 450C730 445 726 439 723 433C720 427 718 420 716 414C714 408 713 402 713 396C712 390 711 384 711 378C711 372 711 366 711 360C712 354 712 348 712 342C713 336 713 330 714 324C714 318 715 312 716 306C718 299 719 293 721 286C724 280 726 273 730 267C733 260 738 254 743 248C748 242 754 236 761 231C768 225 776 221 784 217C792 213 802 209 811 207C821 205 831 203 841 202C851 201 861 202 871 203C881 204 891 205 900 208C909 210 918 213 927 216C935 220 943 224 950 227C957 231 964 235 970 239C977 243 982 247 988 251C994 255 1000 259 1005 262C1011 266 1017 269 1022 273C1028 276 1034 279 1041 283C1047 287 1053 290 1060 294C1066 298 1073 302 1079 307C1085 312 1092 317 1097 322C1103 328 1108 334 1112 340C1117 346 1120 353 1123 360Z" opacity="0.75"/>
-          <path d="M1174 360C1176 368 1176 377 1175 386C1174 394 1172 403 1168 411C1165 419 1160 428 1154 435C1148 443 1141 450 1134 456C1127 463 1118 469 1109 475C1101 480 1092 485 1082 490C1073 495 1064 499 1054 503C1044 507 1035 511 1025 514C1015 518 1005 521 995 524C985 527 975 530 965 533C955 536 944 538 933 540C922 542 911 544 900 545C889 547 877 547 865 547C854 547 842 547 830 546C819 544 807 542 796 539C785 536 774 532 764 528C754 523 745 518 737 512C728 506 721 499 714 493C708 486 702 478 698 471C693 463 689 456 686 448C683 440 681 433 680 425C678 418 677 410 676 403C675 396 674 388 673 381C673 374 672 367 671 360C671 353 670 346 669 338C669 331 668 323 668 316C668 308 668 300 669 292C669 283 670 275 673 266C675 258 678 249 682 241C687 233 692 224 699 217C706 209 713 201 722 195C731 188 742 183 752 178C763 173 775 169 787 166C800 164 813 162 825 161C838 161 851 161 864 162C876 164 888 166 900 169C912 172 923 176 933 180C944 184 954 188 963 193C972 197 981 202 989 207C998 211 1005 216 1013 220C1021 225 1028 229 1036 233C1044 238 1051 242 1059 246C1067 251 1075 255 1083 260C1091 265 1099 269 1107 275C1115 280 1123 286 1130 292C1137 298 1144 305 1150 312C1156 319 1161 327 1165 335C1169 343 1172 352 1174 360Z" opacity="0.69"/>
-          <path d="M1223 360C1223 370 1222 380 1219 390C1217 400 1213 410 1208 419C1203 428 1197 437 1190 446C1183 454 1175 462 1167 470C1158 477 1149 484 1140 491C1131 498 1121 505 1111 511C1102 517 1092 523 1082 529C1071 534 1061 540 1050 545C1039 551 1028 556 1017 561C1005 566 993 571 981 575C968 580 955 584 942 587C928 590 914 593 900 595C886 596 871 597 856 597C842 597 827 596 812 594C798 591 784 588 770 583C757 579 744 573 733 567C721 560 711 553 701 545C692 537 684 528 677 519C670 510 665 501 660 491C655 482 652 473 649 463C646 454 644 445 642 436C640 427 639 419 638 410C636 402 635 393 634 385C632 377 631 368 629 360C628 352 626 343 625 334C623 325 622 316 621 307C621 297 620 287 621 277C621 268 622 257 625 247C628 237 632 226 637 216C643 206 649 196 658 187C666 178 676 170 687 162C698 155 711 148 724 142C737 137 752 133 766 130C781 126 796 125 811 124C826 123 842 124 857 125C871 127 886 129 900 132C914 135 927 139 940 143C953 147 965 152 976 156C988 161 999 166 1010 171C1021 176 1031 181 1041 186C1052 191 1062 195 1072 201C1082 206 1092 211 1102 216C1112 222 1122 227 1131 234C1141 240 1150 246 1159 253C1168 260 1177 268 1184 276C1192 284 1199 293 1204 302C1210 311 1215 320 1218 330C1221 340 1222 350 1223 360Z" opacity="0.62"/>
-          <path d="M1270 360C1268 371 1265 383 1260 394C1256 405 1250 415 1243 426C1237 436 1229 446 1221 455C1213 464 1204 473 1195 482C1186 490 1177 498 1168 506C1158 514 1148 522 1138 530C1129 538 1118 546 1108 553C1097 561 1086 568 1075 576C1063 583 1051 591 1038 598C1025 605 1011 612 997 618C982 624 967 629 950 634C934 638 917 642 900 644C883 646 865 647 847 646C830 646 811 644 794 641C777 638 761 633 745 627C730 621 715 613 702 605C689 597 677 587 666 577C656 567 647 556 640 546C632 535 626 524 621 513C616 502 612 491 609 480C605 469 603 459 601 448C598 438 597 428 594 418C592 409 590 399 588 389C586 380 584 370 582 360C580 350 577 340 575 330C574 319 572 308 571 297C570 286 570 275 571 263C573 251 575 239 579 228C582 216 588 204 595 193C602 182 610 171 621 161C631 151 643 141 656 133C669 125 684 118 699 112C715 106 731 102 748 98C765 95 782 93 799 92C816 91 834 91 851 92C867 93 884 95 900 98C916 100 932 104 947 107C962 111 976 115 991 119C1005 123 1019 128 1032 132C1046 137 1059 142 1072 147C1086 152 1099 157 1112 163C1125 169 1137 175 1150 182C1162 189 1174 196 1185 204C1197 212 1208 220 1217 229C1227 238 1236 248 1243 259C1251 269 1257 280 1261 291C1266 302 1269 314 1270 325C1272 337 1272 349 1270 360Z" opacity="0.56"/>
-          <path d="M1317 360C1313 373 1307 386 1301 398C1294 410 1286 421 1278 432C1270 443 1261 454 1252 464C1243 474 1233 484 1224 493C1214 503 1205 512 1195 521C1185 531 1176 540 1165 549C1155 559 1145 568 1134 578C1123 587 1112 597 1099 606C1087 616 1074 625 1059 634C1044 642 1029 651 1012 658C995 666 977 673 959 678C940 683 920 687 900 690C880 692 859 693 839 692C818 691 798 689 778 684C759 680 739 674 722 667C704 659 688 650 673 641C658 631 645 620 633 608C621 597 611 584 602 572C594 560 587 547 580 535C574 522 569 510 565 498C560 486 557 474 553 462C550 451 547 439 543 428C540 417 537 406 534 394C531 383 528 372 525 360C523 348 520 336 519 324C517 312 516 299 516 287C516 274 517 261 519 248C522 235 526 221 532 208C538 196 545 183 555 171C564 159 575 148 588 137C600 127 615 117 630 109C645 101 662 94 679 88C697 82 715 77 733 73C752 70 771 67 789 66C808 64 827 64 845 64C864 64 882 65 900 67C918 68 936 70 953 73C970 75 988 78 1005 81C1022 85 1039 88 1056 92C1073 96 1089 101 1106 106C1123 111 1139 116 1155 123C1171 129 1187 137 1202 145C1217 153 1231 162 1244 172C1257 181 1269 192 1280 204C1290 215 1299 228 1306 240C1313 253 1318 266 1321 280C1324 293 1325 307 1324 320C1324 334 1321 347 1317 360Z" opacity="0.49"/>
-          <path d="M1366 360C1360 374 1352 388 1344 402C1335 415 1326 427 1316 439C1306 452 1296 463 1286 474C1276 485 1266 496 1256 506C1246 517 1236 528 1226 538C1216 549 1206 560 1195 571C1185 582 1174 593 1162 604C1151 615 1138 626 1124 637C1111 648 1096 659 1080 669C1063 679 1046 689 1027 697C1008 705 987 713 966 718C945 724 922 728 900 731C878 733 854 733 831 732C809 730 786 727 764 722C742 717 721 709 702 701C682 693 664 683 647 672C631 661 616 649 602 637C589 624 577 611 566 598C556 585 547 571 539 558C530 544 523 531 517 518C510 505 504 492 499 478C493 465 488 453 483 440C478 427 474 414 470 400C466 387 462 374 459 360C456 346 454 332 453 318C452 304 452 289 454 275C455 260 458 245 464 231C469 217 475 202 484 189C493 175 504 162 516 150C528 138 542 126 558 116C573 106 590 96 608 88C625 80 644 73 663 68C682 62 702 57 722 53C742 49 762 47 781 45C801 42 821 41 841 40C861 39 880 39 900 39C920 39 939 39 959 40C979 41 999 42 1019 44C1039 46 1059 48 1079 51C1100 54 1120 58 1140 63C1160 68 1181 74 1200 81C1219 88 1238 97 1256 106C1273 116 1290 127 1305 139C1319 150 1333 164 1343 178C1354 191 1363 206 1369 221C1375 237 1379 253 1381 268C1383 284 1382 300 1379 315C1377 330 1372 346 1366 360Z" opacity="0.43"/>
-          <path d="M1416 360C1409 376 1400 391 1390 406C1381 421 1370 434 1359 448C1349 461 1338 474 1327 486C1317 499 1306 511 1295 523C1285 535 1275 547 1264 559C1253 571 1243 584 1231 596C1219 608 1208 621 1194 634C1181 646 1167 659 1151 671C1136 682 1119 694 1100 705C1082 715 1062 725 1040 734C1019 742 996 749 973 755C949 760 925 763 900 765C875 767 850 766 825 764C801 762 776 757 753 751C730 745 707 737 686 729C665 720 645 709 627 698C608 687 591 674 576 661C560 649 546 635 533 622C520 608 508 594 497 581C486 567 475 553 466 539C456 525 447 511 439 496C430 482 422 467 415 453C408 438 401 423 396 407C391 392 386 376 383 360C380 344 378 327 379 311C379 295 381 278 385 262C389 245 395 229 404 213C412 198 423 183 435 168C447 154 462 141 477 129C493 117 511 105 529 96C547 86 567 77 587 69C607 62 628 56 649 50C670 44 691 40 712 36C733 32 754 29 774 26C795 23 816 20 837 18C858 16 879 14 900 12C921 11 943 9 965 9C987 8 1009 7 1032 8C1055 8 1079 9 1103 11C1126 14 1150 17 1174 22C1197 27 1221 33 1243 41C1266 49 1288 58 1308 69C1328 80 1346 93 1362 107C1379 121 1393 136 1404 153C1415 169 1424 186 1430 204C1436 221 1439 239 1439 257C1440 275 1438 293 1434 310C1430 327 1423 344 1416 360Z" opacity="0.36"/>
-          <path d="M1468 360C1460 378 1451 395 1441 411C1432 427 1421 442 1410 458C1400 473 1389 487 1378 501C1367 516 1357 529 1345 543C1334 557 1323 571 1311 585C1300 599 1288 613 1274 627C1261 641 1247 655 1232 668C1216 682 1199 695 1181 707C1163 720 1143 731 1122 742C1101 752 1078 762 1054 769C1030 777 1004 783 979 787C953 791 926 793 900 793C874 794 847 792 821 789C795 785 769 780 745 773C720 767 697 758 674 749C652 740 630 729 610 718C590 707 571 695 553 682C535 670 518 657 502 644C486 631 470 617 456 603C441 589 427 575 413 560C400 546 387 531 375 515C363 499 352 483 342 467C332 450 323 433 317 415C310 397 304 379 302 360C299 341 298 322 300 304C301 285 306 266 313 248C320 230 329 212 341 195C353 178 368 162 384 147C400 133 419 119 438 107C457 95 479 84 500 75C522 65 544 57 567 50C589 43 612 37 634 32C657 26 679 22 701 17C723 13 745 9 767 6C789 2 810 -2 833 -5C855 -8 877 -12 900 -15C923 -18 946 -21 971 -23C995 -26 1020 -28 1046 -28C1072 -29 1098 -29 1125 -27C1151 -25 1179 -22 1205 -17C1231 -12 1258 -5 1283 4C1308 13 1332 24 1354 36C1376 49 1396 63 1414 79C1431 95 1446 112 1458 130C1469 149 1478 168 1484 187C1490 207 1493 227 1493 247C1493 266 1491 286 1486 305C1482 324 1475 342 1468 360Z" opacity="0.30"/>
-          <path d="M1519 360C1513 379 1505 398 1496 416C1488 434 1479 452 1469 469C1459 486 1449 503 1439 519C1428 536 1418 552 1406 568C1394 584 1382 601 1369 617C1356 632 1342 648 1326 664C1310 679 1293 694 1275 708C1256 722 1236 736 1214 748C1193 760 1169 772 1144 781C1120 790 1094 798 1067 804C1040 810 1012 814 984 817C956 819 928 819 900 818C872 816 844 813 817 808C790 803 764 797 739 789C713 782 689 773 665 764C642 755 619 744 597 734C576 723 555 712 534 700C513 689 493 676 474 664C454 651 435 638 416 625C397 611 379 597 361 582C344 567 326 551 311 534C295 517 280 499 268 481C256 462 244 442 236 422C228 402 222 381 219 360C217 339 217 317 220 296C224 275 231 254 240 234C250 214 263 194 278 176C294 158 312 141 332 126C352 111 374 97 397 85C420 73 445 62 469 53C493 43 518 35 543 28C568 21 592 15 616 10C640 4 664 -1 688 -5C711 -10 734 -15 757 -19C781 -24 804 -29 827 -33C851 -38 875 -42 900 -46C925 -51 951 -55 977 -58C1004 -61 1031 -63 1059 -64C1088 -65 1117 -65 1146 -63C1175 -61 1205 -58 1233 -52C1262 -46 1291 -38 1317 -28C1344 -18 1370 -5 1393 9C1416 23 1437 39 1455 56C1473 74 1488 93 1501 113C1513 132 1522 153 1529 174C1535 195 1538 217 1539 238C1540 259 1538 280 1535 300C1531 321 1526 341 1519 360Z" opacity="0.23"/>
-          <path d="M1569 360C1565 381 1559 401 1553 421C1547 441 1541 461 1533 481C1525 501 1517 520 1507 539C1497 559 1487 578 1475 597C1463 616 1450 634 1435 653C1420 671 1403 689 1384 705C1366 722 1345 738 1323 753C1301 768 1276 781 1250 793C1225 804 1197 814 1169 822C1140 830 1110 836 1080 840C1051 844 1020 846 990 846C960 846 929 844 900 840C871 837 842 832 814 825C786 819 759 812 733 804C707 796 682 787 658 777C633 768 609 758 586 748C562 738 539 728 516 717C493 706 469 695 446 683C423 671 400 659 378 646C355 632 332 618 311 602C290 587 268 570 250 552C231 534 213 515 198 494C183 474 170 452 161 429C152 407 145 383 143 360C141 337 142 312 147 289C152 266 161 243 173 221C185 199 201 178 219 159C238 140 259 122 282 106C305 89 330 75 356 62C381 49 408 38 435 28C461 18 489 10 515 2C542 -5 568 -12 594 -18C619 -25 645 -30 670 -36C695 -42 720 -47 745 -53C770 -59 795 -64 821 -70C847 -75 873 -80 900 -85C927 -89 955 -94 984 -97C1013 -100 1043 -102 1074 -102C1104 -103 1136 -102 1166 -98C1197 -95 1229 -90 1258 -83C1288 -75 1318 -66 1345 -54C1373 -42 1399 -28 1422 -13C1446 3 1467 21 1485 40C1504 58 1519 79 1532 100C1545 121 1554 143 1562 165C1569 186 1573 209 1576 231C1578 253 1578 275 1577 296C1576 318 1573 339 1569 360Z" opacity="0.17"/>
-          <path d="M1615 360C1615 382 1613 404 1611 427C1608 449 1604 471 1599 494C1594 516 1588 538 1579 561C1571 583 1561 605 1549 627C1536 649 1522 671 1505 691C1488 711 1468 732 1447 750C1425 768 1400 785 1374 800C1347 815 1318 828 1288 839C1258 850 1226 859 1194 865C1161 872 1127 876 1094 877C1061 879 1028 879 995 876C963 874 931 870 900 865C869 859 839 852 810 845C782 837 754 829 727 820C700 812 674 802 648 793C622 784 597 775 572 765C546 756 521 746 495 736C470 726 444 715 418 704C392 692 365 680 339 667C313 653 287 639 263 622C238 606 214 588 193 569C172 549 152 528 135 506C119 484 105 460 96 436C86 411 80 385 78 360C76 335 79 308 85 284C91 259 102 234 116 210C130 187 148 164 168 144C188 123 212 104 236 87C261 69 288 54 315 40C342 26 370 13 398 2C426 -9 454 -19 482 -28C510 -37 538 -46 565 -53C593 -61 620 -69 647 -76C674 -83 701 -90 728 -97C756 -104 783 -110 812 -116C841 -122 870 -128 900 -132C930 -136 961 -140 993 -142C1024 -144 1057 -145 1089 -144C1122 -142 1155 -139 1187 -134C1219 -128 1251 -121 1281 -111C1312 -101 1342 -89 1369 -76C1396 -62 1422 -46 1444 -28C1467 -11 1488 9 1506 28C1524 48 1539 70 1552 91C1565 113 1576 136 1584 158C1593 180 1599 203 1604 226C1609 248 1611 271 1613 293C1615 315 1616 338 1615 360Z" opacity="0.12"/>
-        </g>
-      </svg>
-      <div class="hero-panel">
-        <h1 aria-label="Dein Tag auf einen Blick">
-          <span class="mask" aria-hidden="true"><span class="rise">Dein Tag</span></span>
-          <span class="mask" aria-hidden="true"><span class="rise">auf einen Blick</span></span>
-        </h1>
-        <p>Klicke bei jeder Karte auf den Button, um die Daten zu laden.</p>
-        <a class="btn btn-hero" href="#cat">Zu den Karten</a>
-      </div>
+  <header class="hero">
+    <!-- p5.js-Canvas (Flow-Field) -->
+    <div id="hero-p5" aria-hidden="true"></div>
+    <div class="container py-5 hero-inner">
+      <h1 class="display-5 fw-bold mb-2">Dein Tag auf einen Blick</h1>
+      <p class="lead text-body-secondary mb-0">Klicke bei jeder Karte auf den Button, um die Daten zu laden.</p>
     </div>
   </header>
 
-  <div class="band" aria-hidden="true">
-    <div class="band-track">
-      <div class="band-group"><span>Katzenbild</span><i></i><span>Bitcoin-Preis</span><i></i><span>Wetter in Zürich</span><i></i><span>Ladestationen</span><i></i><span>Karte</span><i></i><span>Panther</span><i></i></div>
-      <div class="band-group"><span>Katzenbild</span><i></i><span>Bitcoin-Preis</span><i></i><span>Wetter in Zürich</span><i></i><span>Ladestationen</span><i></i><span>Karte</span><i></i><span>Panther</span><i></i></div>
+  <main class="container pb-5">
+    <div class="row g-4">
+
+      <!-- a) Katzenbild -->
+      <section class="col-12 col-md-6 col-xl-4" id="cat">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Zufälliges Katzenbild</h2>
+          <div id="cat-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch kein Bild geladen.</span>
+          </div>
+          <button id="cat-btn" type="button" class="btn btn-primary">Katzenbild laden</button>
+        </div></div>
+      </section>
+
+      <!-- b) Bitcoin -->
+      <section class="col-12 col-md-6 col-xl-4" id="bitcoin">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Bitcoin-Preis</h2>
+          <div id="bitcoin-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch kein Preis geladen.</span>
+          </div>
+          <button id="bitcoin-btn" type="button" class="btn btn-primary">Preis abfragen</button>
+        </div></div>
+      </section>
+
+      <!-- c) Wetter (Tageswerte + Highcharts-Diagramm) -->
+      <section class="col-12 col-md-6 col-xl-4" id="weather">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Aktuelles Wetter in Zürich</h2>
+          <div id="weather-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch keine Wetterdaten geladen.</span>
+          </div>
+          <button id="weather-btn" type="button" class="btn btn-primary">Wetter laden</button>
+        </div></div>
+      </section>
+
+      <!-- d) Ladestationen -->
+      <section class="col-12 col-lg-6" id="charging">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Die 5 nächsten Ladestationen (Winterthur)</h2>
+          <div id="charging-output" class="output-box flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch keine Ladestationen geladen.</span>
+          </div>
+          <button id="charging-btn" type="button" class="btn btn-primary">Ladestationen laden</button>
+        </div></div>
+      </section>
+
+      <!-- e) Karte -->
+      <section class="col-12 col-lg-6" id="map">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Kartenausschnitt (Zürich)</h2>
+          <div id="map-output" class="output-box output-box-map flex-grow-1 my-3">
+            <span class="text-body-secondary">Noch keine Karte geladen.</span>
+          </div>
+          <button id="map-btn" type="button" class="btn btn-primary">Karte anzeigen</button>
+        </div></div>
+      </section>
+
+
+      <!-- f) Panther: GET-Anfrage an die Google-Bildersuche -->
+      <section class="col-12" id="panther">
+        <div class="card feature-card h-100"><div class="card-body d-flex flex-column">
+          <h2 class="h5 card-title">Mein Lieblingstier: Schwarzer Panther</h2>
+          <p class="text-body-secondary mb-0">Die Google-Bildersuche öffnet sich in einem neuen Fenster.</p>
+          <div id="panther-output" class="output-box flex-grow-1 my-3" aria-live="polite">
+            <div>
+              <p class="text-body-secondary mb-2">Diese GET-Anfrage wird gesendet:</p>
+              <code class="request">https://www.google.com/search?<wbr>q=schwarzer+Panther+Tier<wbr>&amp;udm=2</code>
+            </div>
+          </div>
+          <button id="panther-btn" type="button" class="btn btn-primary">Panther-Bilder suchen</button>
+        </div></div>
+      </section>
     </div>
-  </div>
-
-  <main class="stack">
-    <section class="scene tone-night" id="cat">
-      <div class="panel">
-        <div class="row g-4 panel-row">
-          <div class="col-12 col-lg-5 panel-text">
-            <h2 data-words>Zufälliges Katzenbild</h2>
-            <p>Ein Klick holt ein neues Bild von thecatapi.com.</p>
-            <button id="cat-btn" type="button" class="btn btn-panel">Katzenbild laden</button>
-          </div>
-          <div class="col-12 col-lg-7 panel-media">
-            <div class="stage" data-bs-theme="dark">
-              <div id="cat-output" class="output-box" aria-live="polite">
-                <span class="text-body-secondary">Noch kein Bild geladen.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="scene tone-turquoise" id="bitcoin">
-      <div class="panel">
-        <div class="row g-4 panel-row">
-          <div class="col-12 col-lg-5 panel-text">
-            <h2 data-words>Bitcoin-Preis</h2>
-            <p>Der aktuelle Kurs in Franken und US-Dollar.</p>
-            <button id="bitcoin-btn" type="button" class="btn btn-panel">Preis abfragen</button>
-          </div>
-          <div class="col-12 col-lg-7 panel-media">
-            <div class="stage" data-bs-theme="dark">
-              <div id="bitcoin-output" class="output-box" aria-live="polite">
-                <span class="text-body-secondary">Noch kein Preis geladen.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="scene tone-lagoon" id="weather">
-      <div class="panel">
-        <div class="row g-4 panel-row">
-          <div class="col-12 col-lg-5 panel-text">
-            <h2 data-words>Aktuelles Wetter in Zürich</h2>
-            <p>Höchstwert, Tiefstwert und Niederschlag für heute.</p>
-            <button id="weather-btn" type="button" class="btn btn-panel">Wetter laden</button>
-          </div>
-          <div class="col-12 col-lg-7 panel-media">
-            <div class="stage" data-bs-theme="dark">
-              <div id="weather-output" class="output-box" aria-live="polite">
-                <span class="text-body-secondary">Noch keine Wetterdaten geladen.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="scene tone-mist" id="charging">
-      <div class="panel">
-        <div class="row g-4 panel-row">
-          <div class="col-12 col-lg-5 panel-text">
-            <h2 data-words>Die 5 nächsten Ladestationen</h2>
-            <p>Strom tanken in Winterthur, sortiert nach Entfernung.</p>
-            <button id="charging-btn" type="button" class="btn btn-panel">Ladestationen laden</button>
-          </div>
-          <div class="col-12 col-lg-7 panel-media">
-            <div class="stage" data-bs-theme="dark">
-              <div id="charging-output" class="output-box" aria-live="polite">
-                <span class="text-body-secondary">Noch keine Ladestationen geladen.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="scene tone-night" id="map">
-      <div class="panel">
-        <div class="row g-4 panel-row">
-          <div class="col-12 col-lg-5 panel-text">
-            <h2 data-words>Kartenausschnitt Zürich</h2>
-            <p>Die Landeskarte von swisstopo zum Verschieben und Zoomen.</p>
-            <button id="map-btn" type="button" class="btn btn-panel">Karte anzeigen</button>
-          </div>
-          <div class="col-12 col-lg-7 panel-media">
-            <div class="stage" data-bs-theme="dark">
-              <div id="map-output" class="output-box output-box-map" aria-live="polite">
-                <span class="text-body-secondary">Noch keine Karte geladen.</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <section class="scene tone-black" id="panther">
-      <div class="panel">
-        <div class="row g-4 panel-row">
-          <div class="col-12 col-lg-5 panel-text">
-            <h2 data-words>Mein Lieblingstier: Schwarzer Panther</h2>
-            <p>Die Google-Bildersuche öffnet sich in einem neuen Fenster.</p>
-            <button id="panther-btn" type="button" class="btn btn-panel">Panther-Bilder suchen</button>
-          </div>
-          <div class="col-12 col-lg-7 panel-media">
-            <div class="stage" data-bs-theme="dark">
-              <div id="panther-output" class="output-box" aria-live="polite">
-                <div>
-                  <p class="text-body-secondary mb-2">Diese GET-Anfrage wird gesendet:</p>
-                  <code class="request">https://www.google.com/search?<wbr>q=schwarzer+Panther+Tier<wbr>&amp;udm=2</code>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="shade" aria-hidden="true"></div>
-      </div>
-    </section>
   </main>
 
   <footer class="app-footer py-4">
-    <div class="container-fluid small">
+    <div class="container small text-body-secondary">
       Berufsschul-Projekt · Daten: thecatapi.com, CoinGecko, Open-Meteo, BFE/swisstopo (geo.admin.ch)
     </div>
   </footer>
 
-  <!-- Reihenfolge wichtig: Libraries zuerst, eigene Skripte zuletzt -->
+  <!-- Reihenfolge wichtig: Libraries zuerst, app.js zuletzt -->
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <!-- GSAP aus dem lokalen Ordner js/gsap-public -->
-  <script src="js/gsap-public/minified/gsap.min.js"></script>
-  <script src="js/gsap-public/minified/ScrollTrigger.min.js"></script>
-  <!-- Notlösung: Falls der lokale Pfad nicht stimmt, GSAP aus dem Internet laden -->
-  <script>
-    if (!window.gsap || !window.ScrollTrigger) {
-      console.warn("Lokales GSAP nicht gefunden (js/gsap-public/minified/), lade vom CDN.");
-      ["gsap", "ScrollTrigger"].forEach(function (name) {
-        document.write(`<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/${name}.min.js"><\/script>`);
-      });
-    }
-  </script>
-
+  <!-- GSAP + ScrollTrigger (Animationen) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- p5.js (generative Grafik im Header) -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <!-- Three.js wird in app.js per dynamischem import() geladen -->
   <script src="app.js"></script>
-  <script src="animations.js"></script>
 </body>
 </html>

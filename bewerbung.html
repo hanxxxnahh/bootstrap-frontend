@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bewerbung für ein Praktikum</title>
 
-  <!-- Schriften -->
+  <!-- Schriften: Marcellus/Manrope fürs Formular, Space Grotesk/Inter für Navigation -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&amp;family=Marcellus&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@400..800&amp;family=Marcellus&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Eigenes CSS: gemeinsame Styles, danach die Formular-Styles -->
@@ -17,9 +17,15 @@
 </head>
 <body>
 
-  <nav class="navbar navbar-expand-lg app-navbar fixed-top">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="index.html">Web-Dashboard</a>
+  <!-- Dekoration (rein optisch, dezent): Aurora, Partikel-Hintergrund, Scroll-Fortschritt, Körnung -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="bg3d" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="index.html">Web-Dashboard</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
               aria-controls="navMenu" aria-expanded="false" aria-label="Menü umschalten">
         <span class="navbar-toggler-icon"></span>
@@ -260,6 +266,11 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- GSAP (dezente Animationen) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="bewerbung.js"></script>
+  <!-- Ruhige visuelle Ebene (Three.js-Partikel, Fortschrittsbalken, sanfter Auftritt) -->
+  <script src="bewerbung-effekte.js"></script>
 </body>
 </html>
