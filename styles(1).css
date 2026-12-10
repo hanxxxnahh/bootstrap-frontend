@@ -1,0 +1,504 @@
+/* ==========================================================
+   Eigene Styles – Bootstrap-CSS-Variablen + neue Optik
+   (Dark / Glass / Aurora, passend zu GSAP, Three.js, p5.js)
+   ========================================================== */
+
+/* 1) Globale Bootstrap-Variablen überschreiben */
+:root,
+[data-bs-theme="dark"] {
+  --bs-primary: #3ee0cf;
+  --bs-primary-rgb: 62, 224, 207;
+  --bs-link-color: #3ee0cf;
+  --bs-link-color-rgb: 62, 224, 207;
+  --bs-link-hover-color: #8ff3e8;
+  --bs-link-hover-color-rgb: 143, 243, 232;
+
+  --bs-body-bg: #05090c;
+  --bs-body-bg-rgb: 5, 9, 12;
+  --bs-body-color: #d7e3e6;
+  --bs-secondary-color: rgba(190, 212, 217, 0.68);
+  --bs-body-font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+
+  --bs-border-radius: 0.9rem;
+  --bs-border-radius-lg: 1.4rem;
+
+  /* Eigene Variablen: Präfix "app" verhindert Kollisionen mit Bootstrap */
+  --app-accent: #3ee0cf;
+  --app-accent-2: #7c8cff;
+  --app-surface: rgba(255, 255, 255, 0.04);
+  --app-output-bg: rgba(0, 0, 0, 0.32);
+  --app-border: rgba(255, 255, 255, 0.1);
+  --app-nav-bg: rgba(5, 9, 12, 0.55);
+  --app-font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+html {
+  /* kein eigener Hintergrund: der Body-Hintergrund liegt so hinter dem Three.js-Canvas */
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(124, 140, 255, 0.16), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 20%, rgba(62, 224, 207, 0.12), transparent 60%),
+    #05090c;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] { scroll-margin-top: 5.5rem; }
+
+::selection { background: rgba(62, 224, 207, 0.35); color: #fff; }
+
+/* 2) Dekorationsebenen: Three.js-Canvas, Körnung, Scroll-Fortschritt */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+#bg3d canvas { display: block; width: 100%; height: 100%; }
+
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 2000;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
+  box-shadow: 0 0 14px rgba(62, 224, 207, 0.7);
+  pointer-events: none;
+}
+
+/* 3) Navigation: Glas-Effekt */
+.app-navbar {
+  background-color: var(--app-nav-bg);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s, border-color 0.4s, padding 0.4s;
+  --bs-navbar-brand-color: #ffffff;
+  --bs-navbar-brand-hover-color: #ffffff;
+  --bs-navbar-color: rgba(255, 255, 255, 0.68);
+  --bs-navbar-hover-color: #ffffff;
+  --bs-navbar-active-color: #ffffff;
+  --bs-navbar-toggler-border-color: rgba(255, 255, 255, 0.3);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+.app-navbar.is-scrolled {
+  background-color: rgba(5, 9, 12, 0.82);
+  border-bottom-color: var(--app-border);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--app-font-display);
+  letter-spacing: -0.01em;
+}
+.navbar-brand::before {
+  content: "";
+  width: 0.7rem; height: 0.7rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
+  box-shadow: 0 0 14px var(--app-accent);
+}
+
+.app-navbar .nav-link {
+  position: relative;
+  font-weight: 500;
+}
+.app-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: var(--bs-nav-link-padding-x, 0.5rem);
+  right: var(--bs-nav-link-padding-x, 0.5rem);
+  bottom: 0.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--app-accent), var(--app-accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.app-navbar .nav-link:hover::after,
+.app-navbar .nav-link.active::after { transform: scaleX(1); }
+.app-navbar .nav-link.active { color: #fff; }
+
+@media (max-width: 991.98px) {
+  .app-navbar .navbar-collapse { padding: 0.5rem 0 0.75rem; }
+}
+
+/* 4) Hero mit p5.js-Canvas */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.5rem, 8vh, 5.5rem) 0 clamp(1.5rem, 4vh, 3rem);
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero-inner::before {
+  content: "";
+  position: absolute;
+  left: -8%; top: -10%;
+  width: 60%; height: 120%;
+  background: radial-gradient(closest-side, rgba(62, 224, 207, 0.14), transparent);
+  filter: blur(30px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+#hero-p5 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+#hero-p5 canvas { display: block; }
+
+.hero h1 {
+  font-family: var(--app-font-display);
+  font-size: clamp(2.6rem, 7.2vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+  color: #fff;
+}
+/* Wörter/Buchstaben für GSAP-Reveal (werden per JS erzeugt) */
+.hero h1 .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero h1 .char { display: inline-block; will-change: transform; }
+
+.hero .lead {
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  margin-top: 1.1rem !important;
+}
+
+/* 5) Feature-Karten: Glas-Look mit Maus-Spotlight */
+.feature-card {
+  --bs-card-bg: transparent;
+  --bs-card-border-color: var(--app-border);
+  --bs-card-border-radius: var(--bs-border-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--bs-border-radius-lg) - 1px);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 24px 60px -28px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.feature-card:hover {
+  border-color: rgba(62, 224, 207, 0.35);
+  box-shadow:
+    0 30px 70px -26px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(62, 224, 207, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(62, 224, 207, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-card .card-body { position: relative; padding: 1.5rem; }
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--app-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.card-title::before {
+  content: "";
+  flex: none;
+  width: 0.55rem; height: 0.55rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-2));
+  box-shadow: 0 0 12px var(--app-accent);
+}
+
+/* 6) Ausgabebereich, in den später die Daten geladen werden */
+.output-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11rem;
+  padding: 1rem;
+  background-color: var(--app-output-bg);
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: var(--bs-border-radius);
+  text-align: center;
+  box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.output-box-map { min-height: 16rem; }
+
+.output-box img {
+  max-width: 100%;
+  max-height: 20rem;
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 14px 40px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Bitcoin / Wetter: grössere, markantere Werte */
+#bitcoin-output .fs-2,
+#weather-output strong {
+  font-family: var(--app-font-display);
+  background: linear-gradient(100deg, #ffffff, var(--app-accent));
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
+
+/* 7) Buttons: Verlauf, Glow, Magnet-Effekt (per GSAP) */
+.btn-primary {
+  --bs-btn-color: #031412;
+  --bs-btn-hover-color: #031412;
+  --bs-btn-active-color: #031412;
+  --bs-btn-bg: var(--app-accent);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: var(--app-accent);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: var(--app-accent);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0.7rem 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  background-image: linear-gradient(115deg, var(--app-accent) 0%, #6fd4ff 45%, var(--app-accent-2) 100%);
+  background-size: 180% 100%;
+  background-position: 0% 0;
+  box-shadow: 0 10px 30px -10px rgba(62, 224, 207, 0.6);
+  transition: background-position 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+}
+.btn-primary:hover {
+  background-position: 100% 0;
+  box-shadow: 0 14px 40px -8px rgba(124, 140, 255, 0.6);
+}
+.btn-primary:active { filter: brightness(0.95); }
+
+/* 8) Listen (Ladestationen) */
+#charging-output .list-group {
+  --bs-list-group-bg: transparent;
+  --bs-list-group-color: var(--bs-body-color);
+  --bs-list-group-border-color: rgba(255, 255, 255, 0.1);
+  --bs-list-group-border-radius: var(--bs-border-radius);
+}
+#charging-output .list-group-item {
+  background: rgba(255, 255, 255, 0.025);
+  transition: background-color 0.3s, padding-left 0.3s;
+}
+#charging-output .list-group-item:hover {
+  background: rgba(62, 224, 207, 0.08);
+  padding-left: 1.25rem;
+}
+
+/* 9) Karte (Leaflet) */
+#leaflet-map {
+  width: 100%;
+  height: 20rem;
+  border-radius: var(--bs-border-radius);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 44px -16px rgba(0, 0, 0, 0.8);
+}
+#leaflet-map .leaflet-tile-pane { filter: saturate(0.9) contrast(1.02); }
+
+/* 10) Footer */
+.app-footer {
+  border-top: 1px solid var(--app-border);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent);
+}
+
+/* 11) Fokus-Sichtbarkeit */
+a:focus-visible,
+.btn:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+/* 12) Weniger Bewegung */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+
+/* ==========================================================
+   EXTRAVAGANT-PAKET: Intro, Cursor, Aurora, Leucht-Rand, Burst
+   ========================================================== */
+
+/* A) Intro-Vorhang (nur mit JS, nicht bei "weniger Bewegung") */
+.preloader { display: none; position: fixed; inset: 0; z-index: 5000; pointer-events: all; }
+.js:not(.loaded) .preloader { display: block; }
+.pl-panel { position: absolute; left: 0; width: 100%; height: 50.5%; background: #05090c; }
+.pl-top    { top: 0; }
+.pl-bottom { bottom: 0; }
+.pl-line {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: min(60vw, 420px); height: 2px;
+  margin-left: calc(min(60vw, 420px) / -2);
+  transform: scaleX(0);
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--app-accent), var(--app-accent-2), #ff6bbd, transparent);
+  box-shadow: 0 0 24px var(--app-accent), 0 0 60px rgba(124, 140, 255, 0.6);
+}
+@media (prefers-reduced-motion: reduce) { .preloader { display: none !important; } }
+
+/* B) Aurora: schwebende, weiche Farbwolken im Hintergrund */
+.aurora { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.aurora span {
+  position: absolute;
+  width: 46vmax; height: 46vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.34;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.aurora span:nth-child(1) { background: #1fb8a8; left: -12vmax; top: -8vmax;  animation: drift1 22s ease-in-out infinite alternate; }
+.aurora span:nth-child(2) { background: #5b6cff; right: -14vmax; top: 22vh;   animation: drift2 28s ease-in-out infinite alternate; }
+.aurora span:nth-child(3) { background: #d6408f; left: 25vw; bottom: -22vmax; opacity: 0.2; animation: drift3 32s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(18vmax, 14vmax) scale(1.2); } }
+@keyframes drift2 { to { transform: translate(-16vmax, -10vmax) scale(0.85); } }
+@keyframes drift3 { to { transform: translate(-20vmax, -12vmax) scale(1.25); } }
+
+/* C) Eigener Cursor (nur Maus-Geräte, wird per JS aktiviert) */
+.cursor-dot, .cursor-ring {
+  position: fixed; left: 0; top: 0;
+  pointer-events: none;
+  z-index: 6000;
+  opacity: 0;
+  display: none;
+}
+html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { display: block; }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+
+.cursor-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; mix-blend-mode: difference; }
+.cursor-ring { width: 44px; height: 44px; mix-blend-mode: difference; }
+.cursor-ring::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-width 0.3s;
+}
+.cursor-ring.is-link::before { transform: scale(1.7); background: rgba(255, 255, 255, 0.9); border-width: 0; }
+.cursor-ring.is-card::before { transform: scale(1.35); border-style: dashed; }
+.cursor-ring.is-down::before { transform: scale(0.7); }
+
+/* D) Karten: rotierender Leucht-Rand beim Hover */
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.feature-card::after {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--angle), transparent 0 55%, var(--app-accent) 72%, var(--app-accent-2) 86%, #ff6bbd 96%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.5s;
+  animation: spin-border 3.2s linear infinite paused;
+  pointer-events: none;
+}
+.feature-card:hover::after { opacity: 1; animation-play-state: running; }
+@keyframes spin-border { to { --angle: 360deg; } }
+
+/* E) Button: Glanz-Streifen beim Hover */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -70%;
+  width: 45%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+.btn-primary:hover::after { left: 135%; }
+
+/* F) Partikel-Burst beim Button-Klick (per GSAP erzeugt) */
+.burst-dot {
+  position: fixed;
+  width: 7px; height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3001;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* G) Titel: nach dem Intro darf die Welle über die Wort-Maske hinausragen */
+.hero h1.is-ready .word { overflow: visible; }
+
+/* H) Footer-Linie als Lichtband */
+.app-footer { position: relative; border-top: 0; }
+.app-footer::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--app-accent), var(--app-accent-2), #ff6bbd, transparent);
+  opacity: 0.6;
+}
+
+/* Markenpunkt pulsiert */
+.navbar-brand::before { animation: pulse-dot 2.6s ease-in-out infinite; }
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 10px var(--app-accent); transform: scale(1); }
+  50%      { box-shadow: 0 0 22px var(--app-accent-2); transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span, .navbar-brand::before, .feature-card::after { animation: none !important; }
+}
+
+
+/* Panther-Karte: angezeigte GET-Anfrage */
+code.request {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+  color: var(--app-accent);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--app-border);
+  border-radius: 0.7rem;
+  overflow-wrap: anywhere;
+}
